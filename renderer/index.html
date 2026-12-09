@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>1C Backup</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+  <div class="brand"><span class="mark"></span><div class="bt"><b>1C Backup</b><small>by Kirill Povesma</small></div></div>
+  <nav><button data-v="bases" class="on">Базы</button><button data-v="history">История</button><button data-v="settings">Настройки</button></nav>
+  <div class="side-foot"><button class="about-btn" id="aboutBtn">О программе</button></div>
+</aside>
+<main>
+  <section id="bases" class="view on">
+    <header><h1>Базы</h1><div class="hbtns"><button class="btn ghost" id="import">Импорт из кластера</button><button class="btn ghost" id="add">Добавить базу</button></div></header>
+    <div class="bar"><label class="chk"><span><input type="checkbox" id="selAll"> Выбрать все</span></label><button class="btn sm" id="runSel" disabled>Копировать выбранные</button></div>
+    <div id="grid" class="grid"></div>
+    <div id="runner" class="runner" hidden>
+      <div class="rhead"><h2 id="rtitle"></h2><button class="btn ghost sm" id="cancel">Отменить</button></div>
+      <ol id="steps"></ol>
+      <pre id="log"></pre>
+    </div>
+  </section>
+  <section id="history" class="view">
+    <header><h1>История копий</h1></header>
+    <table><thead><tr><th>Когда</th><th>База</th><th>Итог</th><th>Размер</th><th>Время</th><th>Запуск</th><th>Файл или ошибка</th></tr></thead><tbody id="hbody"></tbody></table>
+  </section>
+  <section id="settings" class="view">
+    <header><h1>Настройки</h1><button class="btn" id="save">Сохранить</button></header>
+    <div class="form" id="sform"></div>
+  </section>
+</main>
+<dialog id="tdlg"><h3 style="margin-top:0">Проверка подключения</h3><div></div><form method="dialog" class="actions" style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn ghost" id="unlockBtn">Снять блокировку</button><button class="btn">Закрыть</button></form></dialog>
+<dialog id="adlg" class="about">
+  <span class="mark big"></span>
+  <h2>1C Backup</h2>
+  <p class="ver" id="aver">Версия</p>
+  <p>Программа для резервного копирования баз 1С:Предприятие в формат .dt. Перед копированием предупреждает пользователей, закрывает вход в базу и завершает сеансы, затем выгружает базу и сохраняет копию на локальный или сетевой диск. Работает с серверами 1С на Windows и Linux, запускается по расписанию и ведёт историю копий.</p>
+  <p class="sep">Автор: Kirill Povesma, 2026<br>Техподдержка: kirill.povesma@mail.ru</p>
+  <p class="rights">© 2026 Kirill Povesma. Все права защищены.</p>
+  <form method="dialog"><button class="btn">Закрыть</button></form>
+</dialog>
+<dialog id="udlg" class="about">
+  <span class="mark big"></span>
+  <h2>Доступно обновление</h2>
+  <p id="uver" class="ver"></p>
+  <pre id="unotes" class="notes"></pre>
+  <div id="uprog" class="prog" hidden><i id="ubar"></i></div>
+  <p id="umsg" class="cap"></p>
+  <div class="actions" style="display:flex;justify-content:center;gap:10px"><button type="button" class="btn ghost" id="uLater">Позже</button><button type="button" class="btn" id="uGo">Скачать и установить</button></div>
+</dialog>
+<dialog id="idlg"><h3 style="margin-top:0">Импорт баз из кластера</h3><div id="ibody"></div>
+  <div class="actions" style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn ghost" id="iClose">Закрыть</button><button type="button" class="btn" id="iAdd" disabled>Добавить выбранные</button></div></dialog>
+<dialog id="wdlg"><div id="wbody"></div></dialog>
+<dialog id="dlg"><form method="dialog" id="bform"></form></dialog>
+<script src="app.js"></script>
+</body></html>

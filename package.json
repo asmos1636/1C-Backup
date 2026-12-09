@@ -1,0 +1,58 @@
+{
+  "name": "onec-backup",
+  "version": "1.0.0",
+  "description": "1C Backup: резервное копирование баз 1С в .dt",
+  "author": "Kirill Povesma",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "local.onec.backup",
+    "productName": "1C Backup",
+    "copyright": "© 2026 Kirill Povesma",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "assets/**"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "language": "1049",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "1C Backup"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "asmos1636",
+        "repo": "1C-Backup",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asmos1636/1C-Backup.git"
+  }
+}

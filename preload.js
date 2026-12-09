@@ -1,0 +1,22 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('api', {
+  versions: () => ipcRenderer.invoke('versions'),
+  unlock: (id) => ipcRenderer.invoke('unlock', id),
+  test: (id) => ipcRenderer.invoke('test', id),
+  history: () => ipcRenderer.invoke('history'),
+  clusterBases: (o) => ipcRenderer.invoke('cluster-bases', o),
+  serviceStatus: () => ipcRenderer.invoke('service-status'),
+  serviceInstall: (o) => ipcRenderer.invoke('service-install', o),
+  serviceRemove: () => ipcRenderer.invoke('service-remove'),
+  updateCheck: () => ipcRenderer.invoke('update-check'),
+  updateDownload: () => ipcRenderer.invoke('update-download'),
+  updateState: () => ipcRenderer.invoke('update-state'),
+  updateInstall: () => ipcRenderer.invoke('update-install'),
+  info: () => ipcRenderer.invoke('info'),
+  load: () => ipcRenderer.invoke('load'),
+  save: (cfg) => ipcRenderer.invoke('save', cfg),
+  run: (id) => ipcRenderer.invoke('run', id),
+  cancel: () => ipcRenderer.invoke('cancel'),
+  pick: (kind) => ipcRenderer.invoke('pick', kind),
+  onEvent: (cb) => ipcRenderer.on('ev', (_, e) => cb(e)),
+});
